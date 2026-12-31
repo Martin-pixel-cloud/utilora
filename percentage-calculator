@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator - Utilora</title>
+<meta name="description" content="Calculate percentages, percentage changes, increases and decreases easily with Utilora's free percentage calculator.">
+<style>
+:root {
+  --primary:#5546e8;
+  --bg:#f7f8fc;
+  --card:#fff;
+  --text:#172033;
+  --muted:#68738a;
+  --border:#e7eaf1;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial, sans-serif;line-height:1.6;
+}
+header{
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:17px 5%;
+}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:24px;font-weight:bold;color:var(--primary);text-decoration:none}
+nav a.back{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:850px;margin:40px auto;padding:0 18px}
+.heading{text-align:center;margin-bottom:28px}
+.heading h1{font-size:34px;margin:8px 0}
+.heading p{color:var(--muted)}
+.calculator{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:25px;box-shadow:0 10px 30px #1820440b;
+}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:22px}
+.tab{
+  padding:12px 8px;border:1px solid var(--border);
+  border-radius:10px;background:var(--card);color:var(--text);
+  cursor:pointer;font-weight:600;
+}
+.tab.active{background:#f0efff;border-color:var(--primary);color:var(--primary)}
+label{display:block;font-weight:600;margin:15px 0 6px}
+input{
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:10px;font-size:16px;background:var(--card);color:var(--text);
+}
+input:focus{outline:2px solid #d9d4ff;border-color:var(--primary)}
+.actions{display:flex;gap:10px;margin-top:22px}
+button{font:inherit}
+.calculate{
+  flex:1;padding:13px;background:var(--primary);color:white;
+  border:0;border-radius:10px;font-weight:bold;cursor:pointer;
+}
+.reset{
+  padding:13px 20px;background:var(--card);color:var(--text);
+  border:1px solid var(--border);border-radius:10px;cursor:pointer;
+}
+.result{
+  display:none;margin-top:22px;padding:20px;border-radius:13px;
+  background:#f0efff;border:1px solid #dedaff;text-align:center;
+}
+.result small{color:var(--muted);font-weight:600}
+.result strong{display:block;color:var(--primary);font-size:30px;margin-top:5px;overflow-wrap:anywhere}
+.result p{margin:6px 0 0;color:var(--muted)}
+.copy{margin-top:12px;border:0;background:var(--primary);color:white;padding:9px 16px;border-radius:8px;cursor:pointer}
+.error{display:none;color:#c62828;margin-top:12px;font-size:14px}
+.info{margin-top:25px;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:22px}
+.info h2{font-size:19px}
+.info p,.info li{color:var(--muted);font-size:14px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:520px){
+  main{margin:25px auto}
+  .calculator{padding:17px}
+  .heading h1{font-size:28px}
+  .tabs{grid-template-columns:1fr 1fr}
+  .tab{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="index.html">✦ Utilora</a>
+    <a class="back" href="index.html">← Back to Home</a>
+  </nav>
+</header>
+
+<main>
+  <div class="heading">
+    <div style="color:#5546e8;font-weight:bold">UTILORA CALCULATORS</div>
+    <h1>Percentage Calculator</h1>
+    <p>Calculate percentages quickly, accurately and for free.</p>
+  </div>
+
+  <section class="calculator">
+    <div class="tabs">
+      <button class="tab active" data-mode="of">Percentage of a number</button>
+      <button class="tab" data-mode="what">What percentage?</button>
+      <button class="tab" data-mode="change">Percentage change</button>
+      <button class="tab" data-mode="increase">Increase / Decrease</button>
+    </div>
+
+    <div id="fields"></div>
+
+    <div class="error" id="error" role="alert"></div>
+
+    <div class="actions">
+      <button class="calculate" id="calculate">Calculate</button>
+      <button class="reset" id="reset">Reset</button>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <small>Your answer</small>
+      <strong id="answer"></strong>
+      <p id="explanation"></p>
+      <button class="copy" id="copy">Copy result</button>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>How to calculate percentages?</h2>
+    <p><b>1. Percentage of a number:</b> (Percentage ÷ 100) × Number.</p>
+    <p><b>2. What percentage:</b> (Part ÷ Total) × 100.</p>
+    <p><b>3. Percentage change:</b> ((New value − Old value) ÷ Old value) × 100.</p>
+    <p><b>4. Increase or decrease:</b> Original value × (1 ± Percentage ÷ 100).</p>
+    <h2>Example</h2>
+    <p>What is 20% of 500?</p>
+    <p>20 ÷ 100 × 500 = <b>100</b>.</p>
+    <p>This calculator is useful for discounts, marks, GST calculations and everyday mathematics.</p>
+  </section>
+</main>
+
+<footer>© 2026 Utilora. Useful tools. Clear solutions.</footer>
+
+<script>
+const fields=document.getElementById("fields");
+const result=document.getElementById("result");
+const error=document.getElementById("error");
+const answer=document.getElementById("answer");
+const explanation=document.getElementById("explanation");
+let mode="of";
+let copyText="";
+
+const modes={
+  of:[
+    ["percentage","Percentage (%)","20"],
+    ["number","Number","500"]
+  ],
+  what:[
+    ["part","Part value","50"],
+    ["total","Total value","200"]
+  ],
+  change:[
+    ["old","Original value","100"],
+    ["new","New value","150"]
+  ],
+  increase:[
+    ["original","Original value","100"],
+    ["rate","Percentage (%)","20"]
+  ]
+};
+
+const labels={
+  of:"Percentage of a number",
+  what:"What percentage?",
+  change:"Percentage change",
+  increase:"Increase / Decrease"
+};
+
+function renderFields(){
+  fields.innerHTML=modes[mode].map(([id,label,placeholder])=>`
+    <label for="${id}">${label}</label>
+    <input id="${id}" type="number" step="any" placeholder="${placeholder}" inputmode="decimal">
+  `).join("");
+  result.style.display="none";
+  error.style.display="none";
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
+    button.classList.add("active");
+    mode=button.dataset.mode;
+    renderFields();
+  });
+});
+
+function getValue(id){
+  const input=document.getElementById(id);
+  if(!input || input.value.trim()==="") return null;
+  const value=Number(input.value);
+  return Number.isFinite(value)?value:null;
+}
+
+function format(value){
+  return new Intl.NumberFormat("en-IN",{
+    maximumFractionDigits:8
+  }).format(value);
+}
+
+function calculate(){
+  error.style.display="none";
+  result.style.display="none";
+
+  const values=modes[mode].map(([id])=>getValue(id));
+  if(values.some(value=>value===null)){
+    error.textContent="Please enter valid numbers in all fields.";
+    error.style.display="block";
+    return;
+  }
+
+  let value,text;
+
+  if(mode==="of"){
+    const [p,n]=values;
+    value=(p/100)*n;
+    text=`${p}% of ${format(n)} is ${format(value)}.`;
+  }
+  else if(mode==="what"){
+    const [part,total]=values;
+    if(total===0){
+      error.textContent="Total value cannot be zero.";
+      error.style.display="block";
+      return;
+    }
+    value=(part/total)*100;
+    text=`${format(part)} is ${format(value)}% of ${format(total)}.`;
+  }
+  else if(mode==="change"){
+    const [oldValue,newValue]=values;
+    if(oldValue===0){
+      error.textContent="Original value cannot be zero.";
+      error.style.display="block";
+      return;
+    }
+    value=((newValue-oldValue)/Math.abs(oldValue))*100;
+    const direction=value>0?"increase":value<0?"decrease":"no change";
+    text=`There is a ${format(Math.abs(value))}% ${direction}.`;
+  }
+  else{
+    const [original,rate]=values;
+    value=original*(1+rate/100);
+    text=`Final value after ${rate}% ${rate>=0?"increase":"decrease"} is ${format(value)}.`;
+  }
+
+  answer.textContent=format(value)+(mode==="what"||mode==="change"?"%":"");
+  explanation.textContent=text;
+  copyText=`${labels[mode]}: ${text} Result: ${format(value)}`;
+  result.style.display="block";
+}
+
+document.getElementById("calculate").addEventListener("click",calculate);
+document.getElementById("reset").addEventListener("click",()=>{
+  renderFields();
+  fields.querySelectorAll("input").forEach(input=>input.value="");
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(copyText);
+    document.getElementById("copy").textContent="Copied!";
+    setTimeout(()=>document.getElementById("copy").textContent="Copy result",1500);
+  }catch{
+    error.textContent="Copy is unavailable in this browser. Please select and copy the result.";
+    error.style.display="block";
+  }
+});
+
+renderFields();
+</script>
+</body>
+</html>
